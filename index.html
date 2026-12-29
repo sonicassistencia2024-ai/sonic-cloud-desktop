@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONIC CLOUD DESKTOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071629,#123d70);
+ color:white;display:grid;place-items:center;padding:20px
+}
+main{
+ width:100%;max-width:520px;background:#fff;
+ color:#14243a;border-radius:22px;padding:32px;
+ box-shadow:0 20px 70px #0006
+}
+.logo{font-size:14px;font-weight:bold;color:#1672df;letter-spacing:2px}
+h1{font-size:30px;margin:18px 0 8px}
+p{color:#64748b;line-height:1.6}
+input{
+ width:100%;padding:15px;border:1px solid #cbd5e1;
+ border-radius:10px;margin:12px 0;font-size:14px
+}
+button{
+ width:100%;padding:16px;border:0;border-radius:10px;
+ background:#1672df;color:white;font-weight:bold;
+ font-size:15px;cursor:pointer
+}
+button:hover{background:#0958b8}
+.status{background:#eff6ff;padding:15px;border-radius:10px;margin:20px 0}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<main>
+ <div class="logo">SONIC CLOUD</div>
+ <h1>Meu Desktop na Nuvem</h1>
+ <p>Acesse seu desktop Linux pelo navegador.</p>
+
+ <div class="status">
+  <strong>Desktop remoto</strong><br>
+  <small>Informe o endereço atual do seu acesso no Colab.</small>
+ </div>
+
+ <form id="accessForm">
+  <input id="server" type="url"
+   placeholder="https://seu-link.trycloudflare.com"
+   required>
+  <button type="submit">ABRIR MEU DESKTOP</button>
+ </form>
+ <p><small>O servidor precisa estar ligado para o acesso funcionar. Nunca compartilhe seu endereço de acesso publicamente.</small></p>
+</main>
+<script>
+document.getElementById("accessForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ try{
+  const url=new URL(document.getElementById("server").value.trim());
+  if(url.protocol!=="https:" ||
+     !url.hostname.endsWith(".trycloudflare.com")){
+    alert("Informe um endereço HTTPS válido do Cloudflare Tunnel.");
+    return;
+  }
+  window.open(url.origin+"/vnc.html","_blank","noopener");
+ }catch{
+  alert("Endereço inválido.");
+ }
+});
+</script>
+</body>
+</html>
