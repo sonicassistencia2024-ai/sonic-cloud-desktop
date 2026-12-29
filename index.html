@@ -3,35 +3,39 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONIC CLOUD DESKTOP</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
+ margin:0;min-height:100vh;padding:20px;
+ display:grid;place-items:center;
  font-family:Arial,sans-serif;
  background:linear-gradient(135deg,#071629,#123d70);
- color:white;display:grid;place-items:center;padding:20px
 }
 main{
- width:100%;max-width:520px;background:#fff;
- color:#14243a;border-radius:22px;padding:32px;
- box-shadow:0 20px 70px #0006
+ width:100%;max-width:520px;background:white;
+ border-radius:22px;padding:30px;
+ box-shadow:0 20px 70px #0006;color:#14243a;
 }
-.logo{font-size:14px;font-weight:bold;color:#1672df;letter-spacing:2px}
-h1{font-size:30px;margin:18px 0 8px}
+.logo{color:#1672df;font-weight:bold;letter-spacing:2px}
+h1{font-size:30px;margin-bottom:8px}
 p{color:#64748b;line-height:1.6}
-input{
- width:100%;padding:15px;border:1px solid #cbd5e1;
- border-radius:10px;margin:12px 0;font-size:14px
+.status{
+ background:#eff6ff;padding:16px;
+ border-radius:12px;margin:22px 0;
+}
+.dot{
+ display:inline-block;width:10px;height:10px;
+ border-radius:50%;background:#f59e0b;margin-right:8px;
 }
 button{
- width:100%;padding:16px;border:0;border-radius:10px;
+ width:100%;padding:17px;border:0;border-radius:11px;
  background:#1672df;color:white;font-weight:bold;
- font-size:15px;cursor:pointer
+ font-size:15px;cursor:pointer;
 }
 button:hover{background:#0958b8}
-.status{background:#eff6ff;padding:15px;border-radius:10px;margin:20px 0}
+button:disabled{opacity:.6;cursor:wait}
 small{color:#64748b}
 </style>
 </head>
@@ -39,36 +43,48 @@ small{color:#64748b}
 <main>
  <div class="logo">SONIC CLOUD</div>
  <h1>Meu Desktop na Nuvem</h1>
- <p>Acesse seu desktop Linux pelo navegador.</p>
+ <p>Seu computador Linux, acessível pelo navegador.</p>
 
  <div class="status">
-  <strong>Desktop remoto</strong><br>
-  <small>Informe o endereço atual do seu acesso no Colab.</small>
+  <strong><span class="dot"></span>Conexão pelo túnel</strong>
+  <p id="info">Aguardando conexão.</p>
  </div>
 
- <form id="accessForm">
-  <input id="server" type="url"
-   placeholder="https://seu-link.trycloudflare.com"
-   required>
-  <button type="submit">ABRIR MEU DESKTOP</button>
- </form>
- <p><small>O servidor precisa estar ligado para o acesso funcionar. Nunca compartilhe seu endereço de acesso publicamente.</small></p>
+ <button id="connect">ENTRAR NO DESKTOP</button>
+
+ <p><small>
+ O Google Colab precisa estar ligado.
+ O acesso também exige a senha VNC.
+ </small></p>
 </main>
+
 <script>
-document.getElementById("accessForm").addEventListener("submit",e=>{
- e.preventDefault();
+// COLOQUE AQUI O ENDEREÇO ATUAL DO SEU CLOUDFLARE
+const DESKTOP_URL =
+ "https://COLE-SEU-LINK.trycloudflare.com";
+
+const button = document.getElementById("connect");
+const info = document.getElementById("info");
+
+button.addEventListener("click",()=>{
  try{
-  const url=new URL(document.getElementById("server").value.trim());
-  if(url.protocol!=="https:" ||
-     !url.hostname.endsWith(".trycloudflare.com")){
-    alert("Informe um endereço HTTPS válido do Cloudflare Tunnel.");
+  const url = new URL(DESKTOP_URL);
+
+  if(url.protocol !== "https:" ||
+     !url.hostname.endsWith(".trycloudflare.com") ||
+     url.hostname.startsWith("cole-seu-link")){
+    info.textContent = "Configure o endereço do Cloudflare no código.";
     return;
   }
-  window.open(url.origin+"/vnc.html","_blank","noopener");
- }catch{
-  alert("Endereço inválido.");
+
+  info.textContent = "Abrindo o desktop...";
+  window.open(url.origin + "/vnc.html","_blank","noopener");
+ }catch(e){
+  info.textContent = "Endereço de conexão inválido.";
  }
 });
 </script>
 </body>
 </html>
+
+
